@@ -1,0 +1,12 @@
+17:02:50 INFO    run 20260713-000250-c561 | model=deepseek-v4-pro scope=full_corpus n=532 concurrency=8 rpm=110 mock=False prompt=v1
+17:03:18 INFO    progress 50/532
+17:03:45 INFO    progress 100/532
+17:04:12 INFO    progress 150/532
+17:04:39 INFO    progress 200/532
+17:05:07 INFO    progress 250/532
+17:05:35 INFO    progress 300/532
+17:06:01 INFO    progress 350/532
+17:06:31 INFO    progress 400/532
+17:06:56 INFO    progress 450/532
+17:07:23 INFO    progress 500/532
+17:07:40 INFO    done 20260713-000250-c561 | 532 calls in 290.2s | errors=none | cost=$0.4580

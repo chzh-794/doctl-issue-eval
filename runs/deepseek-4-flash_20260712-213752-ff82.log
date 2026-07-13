@@ -1,0 +1,12 @@
+14:37:52 INFO    run 20260712-213752-ff82 | model=deepseek-4-flash scope=full_corpus n=532 concurrency=8 rpm=110 mock=False prompt=v1
+14:38:29 INFO    progress 50/532
+14:39:03 INFO    progress 100/532
+14:39:30 INFO    progress 150/532
+14:39:59 INFO    progress 200/532
+14:40:26 INFO    progress 250/532
+14:40:54 INFO    progress 300/532
+14:41:22 INFO    progress 350/532
+14:41:52 INFO    progress 400/532
+14:42:22 INFO    progress 450/532
+14:42:51 INFO    progress 500/532
+14:43:14 INFO    done 20260712-213752-ff82 | 532 calls in 322.8s | errors=none | cost=$0.0369

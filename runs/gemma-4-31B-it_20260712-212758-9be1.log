@@ -1,0 +1,12 @@
+14:27:58 INFO    run 20260712-212758-9be1 | model=gemma-4-31B-it scope=full_corpus n=532 concurrency=8 rpm=110 mock=False prompt=v1
+14:28:26 INFO    progress 50/532
+14:28:53 INFO    progress 100/532
+14:29:21 INFO    progress 150/532
+14:29:47 INFO    progress 200/532
+14:30:15 INFO    progress 250/532
+14:30:42 INFO    progress 300/532
+14:31:10 INFO    progress 350/532
+14:31:36 INFO    progress 400/532
+14:32:05 INFO    progress 450/532
+14:32:31 INFO    progress 500/532
+14:32:58 INFO    done 20260712-212758-9be1 | 532 calls in 300.2s | errors=none | cost=$0.0653

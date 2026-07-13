@@ -1,0 +1,12 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+.uv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# Keep committed: data/issues.jsonl, data/gold.jsonl (deliverables). Ignore scratch runs
+# only if you choose to; by default we COMMIT runs/ as persisted eval results.

@@ -1,0 +1,12 @@
+18:18:53 INFO    run 20260713-011853-f025 | model=alibaba-qwen3-32b scope=full_corpus n=532 concurrency=8 rpm=110 mock=False prompt=v1
+18:22:51 INFO    progress 50/532
+18:25:40 INFO    progress 100/532
+18:29:38 INFO    progress 150/532
+18:31:43 INFO    progress 200/532
+18:33:21 INFO    progress 250/532
+18:37:11 INFO    progress 300/532
+18:40:22 INFO    progress 350/532
+18:44:09 INFO    progress 400/532
+18:47:08 INFO    progress 450/532
+18:50:19 INFO    progress 500/532
+18:52:52 INFO    done 20260713-011853-f025 | 532 calls in 2039.2s | errors=none | cost=$0.2126

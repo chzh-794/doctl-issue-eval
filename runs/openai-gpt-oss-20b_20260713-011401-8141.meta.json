@@ -1,0 +1,17 @@
+{
+  "run_id": "20260713-011401-8141",
+  "model": "openai-gpt-oss-20b",
+  "pipeline_version": "v1",
+  "prompt_version": "v1",
+  "max_tokens": 4096,
+  "scope": "full_corpus",
+  "intended_n": 532,
+  "completed_n": 532,
+  "concurrency": 8,
+  "rpm": 110,
+  "mock": false,
+  "wall_clock_s": 290.902,
+  "total_cost_usd": 0.0608,
+  "errors_by_type": {},
+  "timestamp": "20260713-011401-8141"
+}

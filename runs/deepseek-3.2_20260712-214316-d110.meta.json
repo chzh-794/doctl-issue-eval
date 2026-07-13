@@ -1,0 +1,16 @@
+{
+  "run_id": "20260712-214316-d110",
+  "model": "deepseek-3.2",
+  "pipeline_version": "v1",
+  "prompt_version": "v1",
+  "scope": "full_corpus",
+  "intended_n": 532,
+  "completed_n": 532,
+  "concurrency": 8,
+  "rpm": 110,
+  "mock": false,
+  "wall_clock_s": 317.633,
+  "total_cost_usd": 0.140553,
+  "errors_by_type": {},
+  "timestamp": "20260712-214316-d110"
+}

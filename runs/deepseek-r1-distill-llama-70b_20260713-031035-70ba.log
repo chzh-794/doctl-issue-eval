@@ -1,0 +1,21 @@
+20:10:35 INFO    run 20260713-031035-70ba | model=deepseek-r1-distill-llama-70b scope=full_corpus n=532 concurrency=8 rpm=110 mock=False prompt=v1
+20:13:19 INFO    progress 50/532
+20:14:45 ERROR   #163 FAILED (parse_error): unparseable output: "\n\nThe issue is too vague and doesn't fit any specific category, so it's classifi"
+20:15:17 ERROR   #183 FAILED (parse_error): unparseable output: '\n\nThe user is asking for help on how to use the `doctl` command to add multiple '
+20:15:46 INFO    progress 100/532
+20:18:29 INFO    progress 150/532
+20:18:34 ERROR   #336 FAILED (parse_error): unparseable output: '\n\nThe user is asking for help on moving their config file and encountering an er'
+20:19:13 ERROR   #358 FAILED (parse_error): unparseable output: "\n\nThe user is encountering an error when trying to delete a volume because it's "
+20:19:57 ERROR   #390 FAILED (parse_error): unparseable output: '\n\nThe user is requesting an update to the snap package, which is a maintenance t'
+20:21:25 INFO    progress 200/532
+20:22:54 ERROR   #640 FAILED (parse_error): unparseable output: '\n\nThe user is asking for help understanding why a read-only token is generated a'
+20:23:45 INFO    progress 250/532
+20:26:30 INFO    progress 300/532
+20:29:52 INFO    progress 350/532
+20:30:11 ERROR   #1032 FAILED (parse_error): unparseable output: '\n\nThe issue is related to network connectivity, not a defect in doctl, so it fal'
+20:33:55 INFO    progress 400/532
+20:36:10 ERROR   #1363 FAILED (parse_error): unparseable output: "\n\nThe issue is a spam link and doesn't relate to any functional aspect of doctl."
+20:37:25 INFO    progress 450/532
+20:43:26 INFO    progress 500/532
+20:46:42 INFO    done 20260713-031035-70ba | 532 calls in 2167.2s | errors={'parse_error': 8} | cost=$0.5122
+20:46:42 WARNING error breakdown: {'parse_error': 8}

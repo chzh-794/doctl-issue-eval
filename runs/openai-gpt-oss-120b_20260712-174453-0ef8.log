@@ -1,0 +1,21 @@
+10:44:54 INFO    run 20260712-174453-0ef8 | model=openai-gpt-oss-120b scope=full_corpus n=532 concurrency=8 rpm=110 mock=False prompt=v1
+10:45:27 WARNING #108 rate_limit (attempt 1/4) — retry in 0.5s: Error code: 429 - {'error': {'message': 'Platform overloaded. Please try again later.', 'type': 'rate_limit_exceeded_error'}, 'message': 'Platform overloaded. Please try again later.', 'status_code': 
+10:45:30 WARNING #108 rate_limit (attempt 2/4) — retry in 1.0s: Error code: 429 - {'error': {'message': 'Platform overloaded. Please try again later.', 'type': 'rate_limit_exceeded_error'}, 'message': 'Platform overloaded. Please try again later.', 'status_code': 
+10:45:32 INFO    progress 50/532
+10:45:43 WARNING #149 rate_limit (attempt 1/4) — retry in 0.5s: Error code: 429 - {'error': {'message': 'Platform overloaded. Please try again later.', 'type': 'rate_limit_exceeded_error'}, 'message': 'Platform overloaded. Please try again later.', 'status_code': 
+10:45:52 WARNING #182 rate_limit (attempt 1/4) — retry in 0.5s: Error code: 429 - {'error': {'message': 'Platform overloaded. Please try again later.', 'type': 'rate_limit_exceeded_error'}, 'message': 'Platform overloaded. Please try again later.', 'status_code': 
+10:46:08 INFO    progress 100/532
+10:46:24 WARNING #285 rate_limit (attempt 1/4) — retry in 0.5s: Error code: 429 - {'error': {'message': 'Platform overloaded. Please try again later.', 'type': 'rate_limit_exceeded_error'}, 'message': 'Platform overloaded. Please try again later.', 'status_code': 
+10:46:42 INFO    progress 150/532
+10:47:13 INFO    progress 200/532
+10:49:04 INFO    progress 250/532
+10:49:35 INFO    progress 300/532
+10:50:03 INFO    progress 350/532
+10:50:42 INFO    progress 400/532
+10:51:15 INFO    progress 450/532
+10:51:38 WARNING #1619 rate_limit (attempt 1/4) — retry in 0.5s: Error code: 429 - {'error': {'message': 'Platform overloaded. Please try again later.', 'type': 'rate_limit_exceeded_error'}, 'message': 'Platform overloaded. Please try again later.', 'status_code': 
+10:51:41 WARNING #1637 rate_limit (attempt 1/4) — retry in 0.5s: Error code: 429 - {'error': {'message': 'Platform overloaded. Please try again later.', 'type': 'rate_limit_exceeded_error'}, 'message': 'Platform overloaded. Please try again later.', 'status_code': 
+10:51:52 INFO    progress 500/532
+10:51:54 WARNING #1749 rate_limit (attempt 1/4) — retry in 0.5s: Error code: 429 - {'error': {'message': 'Platform overloaded. Please try again later.', 'type': 'rate_limit_exceeded_error'}, 'message': 'Platform overloaded. Please try again later.', 'status_code': 
+10:52:03 WARNING #1797 rate_limit (attempt 1/4) — retry in 0.5s: Error code: 429 - {'error': {'message': 'Platform overloaded. Please try again later.', 'type': 'rate_limit_exceeded_error'}, 'message': 'Platform overloaded. Please try again later.', 'status_code': 
+10:52:14 INFO    done 20260712-174453-0ef8 | 532 calls in 440.7s | errors=none | cost=$0.0704

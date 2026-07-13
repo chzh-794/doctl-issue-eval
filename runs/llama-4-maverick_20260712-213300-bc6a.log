@@ -1,0 +1,12 @@
+14:33:00 INFO    run 20260712-213300-bc6a | model=llama-4-maverick scope=full_corpus n=532 concurrency=8 rpm=110 mock=False prompt=v1
+14:33:27 INFO    progress 50/532
+14:33:55 INFO    progress 100/532
+14:34:22 INFO    progress 150/532
+14:34:49 INFO    progress 200/532
+14:35:17 INFO    progress 250/532
+14:35:44 INFO    progress 300/532
+14:36:11 INFO    progress 350/532
+14:36:39 INFO    progress 400/532
+14:37:05 INFO    progress 450/532
+14:37:33 INFO    progress 500/532
+14:37:50 INFO    done 20260712-213300-bc6a | 532 calls in 290.2s | errors=none | cost=$0.0817

@@ -1,0 +1,17 @@
+{
+  "run_id": "20260713-011853-f025",
+  "model": "alibaba-qwen3-32b",
+  "pipeline_version": "v1",
+  "prompt_version": "v1",
+  "max_tokens": 4096,
+  "scope": "full_corpus",
+  "intended_n": 532,
+  "completed_n": 532,
+  "concurrency": 8,
+  "rpm": 110,
+  "mock": false,
+  "wall_clock_s": 2039.172,
+  "total_cost_usd": 0.212635,
+  "errors_by_type": {},
+  "timestamp": "20260713-011853-f025"
+}

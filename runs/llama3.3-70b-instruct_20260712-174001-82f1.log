@@ -1,0 +1,12 @@
+10:40:01 INFO    run 20260712-174001-82f1 | model=llama3.3-70b-instruct scope=full_corpus n=532 concurrency=8 rpm=110 mock=False prompt=v1
+10:40:29 INFO    progress 50/532
+10:40:56 INFO    progress 100/532
+10:41:23 INFO    progress 150/532
+10:41:51 INFO    progress 200/532
+10:42:18 INFO    progress 250/532
+10:42:45 INFO    progress 300/532
+10:43:13 INFO    progress 350/532
+10:43:41 INFO    progress 400/532
+10:44:07 INFO    progress 450/532
+10:44:35 INFO    progress 500/532
+10:44:52 INFO    done 20260712-174001-82f1 | 532 calls in 290.7s | errors=none | cost=$0.2197
