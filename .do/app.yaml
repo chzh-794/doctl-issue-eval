@@ -1,0 +1,20 @@
+# DigitalOcean App Platform spec — deploys the Streamlit dashboard from this public repo.
+# Deploy:  doctl apps create --spec .do/app.yaml
+# (or App Platform console → Create App → import this spec)
+#
+# The repo is public, so App Platform clones it via `git` without a GitHub OAuth connection.
+# The container serves Streamlit on 8501; http_port must match. No secrets: the dashboard
+# reads persisted runs/ artifacts and never calls a model, so no DO_INFERENCE_KEY is needed.
+name: doctl-issue-eval
+region: nyc
+services:
+  - name: web
+    git:
+      repo_clone_url: https://github.com/chzh-794/doctl-issue-eval.git
+      branch: main
+    dockerfile_path: Dockerfile
+    http_port: 8501
+    instance_count: 1
+    instance_size_slug: basic-xs # 1 GB; bump to basic-s if the container OOMs on load
+    health_check:
+      http_path: /_stcore/health # Streamlit's health endpoint

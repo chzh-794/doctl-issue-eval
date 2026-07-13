@@ -30,4 +30,4 @@ ENV CONCURRENCY=8
 # builds; the system allocator is the documented fix and costs nothing for a dashboard.
 ENV ARROW_DEFAULT_MEMORY_POOL=system
 
-CMD ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+CMD ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
