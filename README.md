@@ -8,7 +8,7 @@ methodology and recommendation carry to the rest of the customer's classificatio
 
 The application *is* the eval harness: the same code that produces the numbers below is what runs.
 
-**Live app:** _(added after deploy — DigitalOcean App Platform)_
+**Live app:** https://doctl-issue-eval-nmi6p.ondigitalocean.app _(DigitalOcean App Platform)_
 **Design decisions & methodology depth:** [`DESIGN.md`](./DESIGN.md)
 
 ---
