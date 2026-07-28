@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from collections.abc import Collection
 from pathlib import Path
 
 import numpy as np
@@ -64,5 +65,19 @@ def predictions(records: list[dict]) -> dict[str, str | None]:
 
 
 def cost_per_correct(total_cost_usd: float, n_correct: int) -> float | None:
-    """The headline business metric: dollars per correct classification."""
+    """Dollars per correct classification within one shared evaluation scope."""
     return round(total_cost_usd / n_correct, 8) if n_correct else None
+
+
+def scored_cost_metrics(
+    records: list[dict], scored_ids: Collection[str], n_correct: int
+) -> dict:
+    """Cost metrics restricted to the same records used for quality scoring."""
+    ids = set(scored_ids)
+    scored_cost = sum(
+        float(record.get("cost_usd") or 0.0) for record in records if record.get("id") in ids
+    )
+    return {
+        "scored_cost_usd": round(scored_cost, 6),
+        "cost_per_correct_usd": cost_per_correct(scored_cost, n_correct),
+    }

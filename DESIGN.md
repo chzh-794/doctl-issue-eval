@@ -194,8 +194,10 @@ and the headline must fuse quality with price.
 - **Cost** — read `usage.prompt_tokens`/`completion_tokens` off each response (confirmed present on the
   live endpoint) × a per-model price table (`config.PRICE_PER_MTOK`, from the pricing page). Per-call and
   total are fully traceable (tokens × rate → dollars). **Headline = cost per *correct* classification**
-  = `total_cost ÷ #correct` — a cheap model that's often wrong isn't cheap. That drives the default
-  recommendation: among models within a small macro-F1 band of the best
+  = `cost of gold-scored calls ÷ #correct gold predictions` — the numerator and denominator cover the
+  same requests, while full-corpus total cost is reported separately. A cheap model that's often wrong
+  isn't cheap. That drives the default recommendation: among models within a small macro-F1 band of the
+  best
   (`config.RECOMMENDATION_F1_TOLERANCE` = 0.05 — a practical tolerance for treating quality as tied, not
   a statistical threshold), the lowest cost-per-correct wins.
 - **Latency** — per-request wall time; report **p50 and p95** with the **concurrency shown** (p95 is

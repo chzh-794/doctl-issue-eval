@@ -4,9 +4,11 @@ contract. Pure functions where possible; the runner test uses the offline mock (
 import asyncio
 import json
 
+import pytest
+
 from issue_eval.config import ModelConfig, RunConfig, Scope
 from issue_eval.dataset import Sample
-from issue_eval.metrics import operational_metrics
+from issue_eval.metrics import operational_metrics, scored_cost_metrics
 from issue_eval.runner import run_model
 
 
@@ -39,6 +41,19 @@ def test_legacy_meta_without_intended_n_is_unchanged():
     ops = operational_metrics([_rec("timeout"), _rec()], {})
     assert "incomplete" not in ops["errors_by_type"]
     assert ops["error_rate"] == 0.5  # 1 failed / 2 completed
+
+
+def test_scored_cost_metrics_exclude_unscored_calls():
+    records = [
+        {"id": "gold-correct", "cost_usd": 0.02},
+        {"id": "gold-wrong", "cost_usd": 0.01},
+        {"id": "unscored", "cost_usd": 0.97},
+    ]
+
+    cost = scored_cost_metrics(records, {"gold-correct", "gold-wrong"}, n_correct=1)
+
+    assert cost["scored_cost_usd"] == pytest.approx(0.03)
+    assert cost["cost_per_correct_usd"] == pytest.approx(0.03)
 
 
 def test_runner_stamps_scope_and_counts(tmp_path):

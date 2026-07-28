@@ -25,10 +25,10 @@ from issue_eval.config import (  # noqa: E402
 )
 from issue_eval.dataset import load_gold  # noqa: E402
 from issue_eval.metrics import (  # noqa: E402
-    cost_per_correct,
     load_run,
     operational_metrics,
     predictions,
+    scored_cost_metrics,
 )
 from issue_eval.scorer import agreement_rate, score_against_gold  # noqa: E402
 
@@ -72,7 +72,7 @@ def _summary(path: str, gold: dict) -> dict:
     s = score_against_gold(preds, gold) if gold else None
     if s and s["n_scored"] == 0:  # no gold overlap → treat as unscored for the UI
         s = None
-    cpc = cost_per_correct(ops["total_cost_usd"], s["n_correct"]) if s else None
+    cost = scored_cost_metrics(rec, gold, s["n_correct"]) if s else None
     return {
         "path": path,
         "rec": rec,
@@ -80,7 +80,8 @@ def _summary(path: str, gold: dict) -> dict:
         "ops": ops,
         "preds": preds,
         "scored": s,
-        "cpc": cpc,
+        "scored_cost_usd": cost["scored_cost_usd"] if cost else None,
+        "cpc": cost["cost_per_correct_usd"] if cost else None,
     }
 
 
@@ -176,7 +177,7 @@ lb_event = st.dataframe(
             help="Share of the scored (gold) issues labeled correctly."
         ),
         "cost/1k✓": st.column_config.NumberColumn(
-            help="Dollars per 1,000 *correct* classifications — price × quality. Lower is better."
+            help="Cost of the gold-scored calls ÷ correct gold predictions, × 1,000. Lower is better; full-run cost is reported separately."
         ),
         "p95 ms": st.column_config.NumberColumn(
             help="95th-percentile response time per request, at the run's concurrency."
@@ -221,7 +222,7 @@ with rec_c:
         mc2.metric(
             "Cost / 1k✓",
             f"${(summ[cheapest_ok]['cpc'] or 0) * 1000:.2f}",
-            help="Total $ ÷ correct, per 1,000.",
+            help="Cost of gold-scored calls ÷ correct gold predictions, × 1,000.",
         )
         mc3.metric(
             "Accuracy", f"{m['accuracy']:.2f}", help="Share labeled correctly (balanced set)."
@@ -541,7 +542,7 @@ with t_ops:
         col.metric(
             "Cost / 1k correct",
             f"${(S['cpc'] or 0) * 1000:.2f}" if S["cpc"] else "n/a",
-            help="Total $ ÷ correct answers.",
+            help="Cost of gold-scored calls ÷ correct gold predictions, × 1,000.",
         )
         col.metric(
             "p50 / p95 latency",
@@ -559,5 +560,7 @@ with t_ops:
             help="Failed calls by type: rate-limit / timeout / parse / other.",
         )
         col.caption(
-            f"total cost ${o['total_cost_usd']:.4f} · wall-clock {o['wall_clock_s']}s · errors {o['errors_by_type']}"
+            f"gold-scored cost ${S['scored_cost_usd']:.4f} · full-run cost "
+            f"${o['total_cost_usd']:.4f} · wall-clock {o['wall_clock_s']}s · "
+            f"errors {o['errors_by_type']}"
         )

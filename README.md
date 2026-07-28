@@ -23,8 +23,8 @@ magnitude too slow for high-volume triage.
 
 | Recommended | macro-F1 | accuracy | cost / 1k correct | p95 latency | why |
 |---|---|---|---|---|---|
-| **`gemma-4-31B-it`** (default) | **0.89** | **0.89** | **$0.53** | 2.1 s | best quality *and* near-cheapest; zero errors |
-| **`mistral-3-14B`** (low-latency) | 0.86 | 0.88 | $0.56 | **0.97 s** | ~as accurate, **~2× faster** p95, cheapest at its tier — for latency-sensitive slices |
+| **`gemma-4-31B-it`** (default) | **0.89** | **0.89** | **$0.16** | 2.1 s | best quality *and* near-cheapest; zero errors |
+| **`mistral-3-14B`** (low-latency) | 0.86 | 0.88 | $0.17 | **0.97 s** | ~as accurate, **~2× faster** p95, cheapest at its tier — for latency-sensitive slices |
 
 A genuine **quality-vs-latency** tradeoff, not a minor variant: gemma-4 is the most accurate; mistral is
 ~2× faster at a 3-point quality cost. Against a frontier model, either is a tiny fraction of the cost at
@@ -37,21 +37,21 @@ accuracy more than adequate for triage.
 We swept the eligible field — every open-weight, non-preview, Serverless-hosted text model on
 DigitalOcean (**11 candidates**, including `deepseek-r1` as a reasoning-class representative) — and let
 measured results pick the two, rather than pre-narrowing by assumption. Full standings (scored vs the
-138-issue gold set; cost/1k✓ = $ per 1,000 correct):
+138-issue gold set; cost/1k✓ = cost of those scored calls ÷ correct predictions × 1,000):
 
 | model | mF1 | acc | $/1k✓ | p50 ms | p95 ms | err% |
 |---|---|---|---|---|---|---|
-| **gemma-4-31B-it** | **0.89** | 0.89 | 0.53 | 608 | 2081 | 0.0 |
-| **mistral-3-14B** | 0.86 | 0.88 | 0.56 | 446 | 974 | 0.0 |
-| deepseek-r1-distill-70b · reasoning | 0.84 | 0.88 | 4.20 | 23954 | 77151 | 1.5 |
-| alibaba-qwen3-32b · thinking | 0.83 | 0.86 | 1.79 | 21856 | 76468 | 0.0 |
-| deepseek-v4-pro | 0.81 | 0.86 | 3.85 | 627 | 1730 | 0.0 |
-| openai-gpt-oss-20b | 0.81 | 0.84 | 0.52 | 1432 | 5489 | 0.0 |
-| llama-4-maverick | 0.81 | 0.86 | 0.69 | 515 | **838** | 0.0 |
-| deepseek-4-flash | 0.80 | 0.86 | **0.31** | 1911 | 9059 | 0.0 |
-| llama3.3-70b-instruct | 0.80 | 0.86 | 1.85 | 1137 | 1980 | 0.0 |
-| deepseek-3.2 | 0.80 | 0.85 | 1.20 | 629 | 2455 | 0.0 |
-| openai-gpt-oss-120b | 0.77 | 0.83 | 0.61 | 4216 | 9973 | 0.0 |
+| **gemma-4-31B-it** | **0.89** | 0.89 | 0.16 | 608 | 2081 | 0.0 |
+| **mistral-3-14B** | 0.86 | 0.88 | 0.17 | 446 | 974 | 0.0 |
+| deepseek-r1-distill-70b · reasoning | 0.84 | 0.88 | 1.15 | 23954 | 77151 | 1.5 |
+| alibaba-qwen3-32b · thinking | 0.83 | 0.86 | 0.47 | 21856 | 76468 | 0.0 |
+| deepseek-v4-pro | 0.81 | 0.86 | 1.14 | 627 | 1730 | 0.0 |
+| openai-gpt-oss-20b | 0.81 | 0.84 | 0.14 | 1432 | 5489 | 0.0 |
+| llama-4-maverick | 0.81 | 0.86 | 0.20 | 515 | **838** | 0.0 |
+| deepseek-4-flash | 0.80 | 0.86 | **0.09** | 1911 | 9059 | 0.0 |
+| llama3.3-70b-instruct | 0.80 | 0.86 | 0.54 | 1137 | 1980 | 0.0 |
+| deepseek-3.2 | 0.80 | 0.85 | 0.36 | 629 | 2455 | 0.0 |
+| openai-gpt-oss-120b | 0.77 | 0.83 | 0.17 | 4216 | 9973 | 0.0 |
 
 *Latency at the run's concurrency; live numbers computed in the app. Total sweep cost: **$1.93**.*
 
@@ -102,7 +102,9 @@ cover, and the brief scopes to open-weight); and **preview** models (a customer 
   only to *seed* sampling — they are inconsistent and deliberately not trusted as truth.
 - **Metrics.** **Macro-F1** is primary (classes are imbalanced; it weights rare classes equally).
   Reported alongside: accuracy, per-class precision/recall/F1 with support, confusion matrices, and a
-  **format-compliance** rate. The headline *business* metric is **cost per correct classification**.
+  **format-compliance** rate. The headline *business* metric is **cost per correct classification**:
+  cost on the gold-scored calls divided by correct gold predictions. Full-corpus cost is reported
+  separately.
 - **Per-issue inference.** Each issue is its own request (no batching), so cost, latency, retries, and
   fallback routing are per-call. One prompt, identical for every model, versioned.
 
